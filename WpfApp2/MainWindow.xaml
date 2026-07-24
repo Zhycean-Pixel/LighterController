@@ -1,0 +1,317 @@
+﻿<Window x:Class="WpfApp2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        mc:Ignorable="d"
+        Title="光源控制器"
+        Height="620"
+        Width="1050"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F8">
+
+    <Window.Resources>
+
+        <Style x:Key="IndustrialButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="90"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource IndustrialButtonStyle}">
+            <Setter Property="Background" Value="#DC2626"/>
+        </Style>
+
+        <Style x:Key="GrayButtonStyle" TargetType="Button" BasedOn="{StaticResource IndustrialButtonStyle}">
+            <Setter Property="Background" Value="#6B7280"/>
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DADDE3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="ValueTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部标题栏 -->
+        <Border Grid.Row="0" Background="#1F2937">
+            <DockPanel Margin="20,0">
+
+                <TextBlock Text="光源控制器"
+                           Foreground="White"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+
+                    <Ellipse Width="12"
+                             Height="12"
+                             Fill="{Binding ConnectStateBrush}"
+                             Margin="0,0,8,0"/>
+
+                    <TextBlock Text="{Binding ConnectStateText}"
+                               Foreground="White"
+                               FontSize="14"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 主体 -->
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：串口设置 -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                <StackPanel>
+
+                    <TextBlock Text="串口通讯设置"
+                               Style="{StaticResource SectionTitleStyle}"/>
+
+                    <Grid Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="串口号"
+                                   VerticalAlignment="Center"/>
+
+                        <ComboBox Grid.Column="1"
+                                  Height="30"
+                                  ItemsSource="{Binding PortList}"
+                                  SelectedItem="{Binding SelectedPort}"/>
+                    </Grid>
+
+                    <Grid Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="波特率"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBox Grid.Column="1"
+                                 Height="30"
+                                 Text="19200"
+                                 IsReadOnly="True"/>
+                    </Grid>
+
+                    <Grid Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="数据位"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBox Grid.Column="1"
+                                 Height="30"
+                                 Text="8"
+                                 IsReadOnly="True"/>
+                    </Grid>
+
+                    <Grid Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="停止位"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBox Grid.Column="1"
+                                 Height="30"
+                                 Text="1"
+                                 IsReadOnly="True"/>
+                    </Grid>
+
+                    <Grid Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="校验位"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBox Grid.Column="1"
+                                 Height="30"
+                                 Text="None"
+                                 IsReadOnly="True"/>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                        <Button Content="刷新串口"
+                                Style="{StaticResource GrayButtonStyle}"
+                                Command="{Binding RefreshPortCommand}"/>
+
+                        <Button Content="打开串口"
+                                Style="{StaticResource IndustrialButtonStyle}"
+                                Command="{Binding OpenSerialCommand}"/>
+
+                        <Button Content="关闭串口"
+                                Style="{StaticResource GrayButtonStyle}"
+                                Command="{Binding CloseSerialCommand}"/>
+                    </StackPanel>
+
+                    <Separator Margin="0,20"/>
+
+                    <TextBlock Text="通讯日志"
+                               Style="{StaticResource SectionTitleStyle}"/>
+
+                    <TextBox Height="300"
+                             Text="{Binding LogText}"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             Background="#111827"
+                             Foreground="#D1D5DB"
+                             FontFamily="Consolas"
+                             FontSize="13"
+                             Padding="8"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 右侧：光源控制 -->
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <DockPanel>
+
+                    <!-- 顶部按钮 -->
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+
+                        <TextBlock Text="通道亮度控制"
+                                   Style="{StaticResource SectionTitleStyle}"
+                                   DockPanel.Dock="Left"/>
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right"
+                                    DockPanel.Dock="Right">
+
+                            <Button Content="读取全部"
+                                    Style="{StaticResource IndustrialButtonStyle}"
+                                    Command="{Binding ReadAllCommand}"/>
+
+                            <Button Content="全部写入"
+                                    Style="{StaticResource IndustrialButtonStyle}"
+                                    Command="{Binding WriteAllCommand}"/>
+
+                            <Button Content="{Binding LightToggleText}"
+                                    Style="{StaticResource DangerButtonStyle}"
+                                    Command="{Binding ToggleAllLightCommand}"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- 通道列表 -->
+                    <ItemsControl ItemsSource="{Binding Channels}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border BorderBrush="#E5E7EB"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="0,14">
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="70"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="70"/>
+                                            <ColumnDefinition Width="320"/>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="90"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding Name}"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding StateText}"
+                                                   Foreground="{Binding StateBrush}"
+                                                   FontSize="14"
+                                                   VerticalAlignment="Center"/>
+
+                                        <TextBox Grid.Column="2"
+                                                 Style="{StaticResource ValueTextBoxStyle}"
+                                                 Text="{Binding Brightness, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                        <Slider Grid.Column="3"
+                                                Minimum="0"
+                                                Maximum="255"
+                                                TickFrequency="1"
+                                                IsSnapToTickEnabled="True"
+                                                Width="290"
+                                                VerticalAlignment="Center"
+                                                Value="{Binding Brightness, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                        <Button Grid.Column="4"
+                                                Content="写入"
+                                                Style="{StaticResource IndustrialButtonStyle}"
+                                                Command="{Binding DataContext.WriteChannelCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
+
+                                        <Button Grid.Column="5"
+                                                Content="{Binding ToggleText}"
+                                                Style="{StaticResource GrayButtonStyle}"
+                                                Command="{Binding DataContext.ToggleChannelCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"/>
+
+                                    </Grid>
+                                </Border>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock DockPanel.Dock="Bottom"
+                               Margin="0,20,0,0"
+                               Foreground="#6B7280"
+                               FontSize="13"
+                               Text="说明：亮度范围 0-255，0 表示关闭该通道，255 表示最高亮度。通讯协议：SA0128# 表示设置 CH1 亮度为 128。"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
